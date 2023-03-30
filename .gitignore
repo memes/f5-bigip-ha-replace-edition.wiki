@@ -1,0 +1,4 @@
+# Ignore my direnv setup
+.envrc
+.direnv
+.tool-versions

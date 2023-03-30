@@ -1,0 +1,23 @@
+# TODO: @memes - remove unused plugins for project
+---
+# spell-checker:disable
+repos:
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.29.0
+    hooks:
+      - id: yamllint
+        files: \.(yml|yaml|talismanrc)$
+        types: [file, yaml]
+        entry: yamllint --strict
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: check-executables-have-shebangs
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+  - repo: https://github.com/thoughtworks/talisman
+    rev: v1.30.2
+    hooks:
+      - id: talisman-commit

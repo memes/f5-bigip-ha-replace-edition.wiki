@@ -1,0 +1,4 @@
+# spell-checker: disable
+# yamllint disable rule:line-length
+---
+fileignoreconfig: []
