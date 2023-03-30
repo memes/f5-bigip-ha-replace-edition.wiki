@@ -2,4 +2,4 @@
 
 ## CFE
 
-* [Traffic is not processed by Active VE after step 1 or step 3](CFE/No-traffic)
+* [Traffic is not processed by Active VE after step 1 or step 3](CFE-No-traffic)

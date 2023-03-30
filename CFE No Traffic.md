@@ -9,13 +9,13 @@ replicate the hard-coded expectation, which may not match the active instance.
 
 For example, if I have an existing deployment where the current active VE is `bigip2`:
 
-![bigip2 active](images/initial_bigip2_active.png)
+![bigip2 active](images/cfe/initial_bigip2_active.png)
 
 After applying step 1 changes, the `forwarding-rule` has been reset to send traffic
 to `bigip1`, just like it was when I initially deployed it. The problem is that
 CFE is only triggered when BIG-IP active/standby state changes, which has not happened.
 
-![active mismatch](images/mismatch.png)
+![active mismatch](images/cfe/mismatch.png)
 
 * GCP is sending traffic to `bigip1` (standby) because that is what the template
   instructed
@@ -30,7 +30,7 @@ The simplest and most expedient solution is to trigger a failover event by forci
 `bigip2` to standby; this will promote `bigip1` to active and trigger CFE which
 can reset all `routes`, `forwarding-rules`, and `alias IPs` accordingly.
 
-![force to standby](images/force_failover_to_bigip1.png)
+![force to standby](images/cfe/force_failover_to_bigip1.png)
 
 ### Trigger CFE endpoint on `bigip2`
 
@@ -46,6 +46,6 @@ with body content
 {"action":"execute"}
 ```
 
-![trigger cfe](images/trigger_cfe.png)
+![trigger cfe](images/cfe/trigger_cfe.png)
 
 This will cause CFE to reset all GCP resources it knows of to match `bigip2`.
