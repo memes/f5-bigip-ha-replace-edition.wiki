@@ -1,4 +1,4 @@
 # FAQ
 
 * CFE
-  * [No traffic](CFE/No%20traffic)
+  * [No traffic](CFE/No-traffic)
